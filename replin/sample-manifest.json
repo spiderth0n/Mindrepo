@@ -1,0 +1,270 @@
+{
+  "name": "mindrepo",
+  "version": "0.1.0",
+  "description": "Agent memory and skills library in a repo: remember, recall, forget, list_skills, load_skill, search_prompts.",
+  "transport": "stdio",
+  "command": "mindrepo-mcp",
+  "args": [
+    "--root",
+    "."
+  ],
+  "env": {},
+  "tools": [
+    {
+      "name": "remember",
+      "description": "Save a fact as a Markdown memory in the repo. Near-duplicates are rejected unless force is true.",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string",
+          "description": "The fact to remember.",
+          "required": true,
+          "default": null,
+          "enum": null
+        },
+        {
+          "name": "tags",
+          "type": "array",
+          "description": "Tags.",
+          "required": false,
+          "default": null,
+          "enum": null
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "description": "Where the fact came from.",
+          "required": false,
+          "default": null,
+          "enum": null
+        },
+        {
+          "name": "force",
+          "type": "boolean",
+          "description": "Save even if a duplicate exists.",
+          "required": false,
+          "default": null,
+          "enum": null
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The fact to remember."
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Tags."
+          },
+          "source": {
+            "type": "string",
+            "description": "Where the fact came from."
+          },
+          "force": {
+            "type": "boolean",
+            "description": "Save even if a duplicate exists."
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "recall",
+      "description": "Full-text search over memories (bm25; fused with embeddings when an embedder is configured). Returns matching facts with their ids.",
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "description": "Search words.",
+          "required": true,
+          "default": null,
+          "enum": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "description": "Max results (default 5).",
+          "required": false,
+          "default": null,
+          "enum": null
+        },
+        {
+          "name": "tags",
+          "type": "array",
+          "description": "Filter.",
+          "required": false,
+          "default": null,
+          "enum": null
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "description": "What to search (default memory).",
+          "required": false,
+          "default": null,
+          "enum": [
+            "memory",
+            "skill",
+            "prompt",
+            "all"
+          ]
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search words."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max results (default 5)."
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Filter."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "memory",
+              "skill",
+              "prompt",
+              "all"
+            ],
+            "description": "What to search (default memory)."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "forget",
+      "description": "Delete a memory by id (the file is removed; git history keeps it).",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Memory id.",
+          "required": true,
+          "default": null,
+          "enum": null
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Memory id."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "list_skills",
+      "description": "List the available skills (name, description, bundled files).",
+      "parameters": [],
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "load_skill",
+      "description": "Load a skill's SKILL.md instructions, or one of its bundled files.",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Skill name.",
+          "required": true,
+          "default": null,
+          "enum": null
+        },
+        {
+          "name": "file",
+          "type": "string",
+          "description": "Optional bundled file to load.",
+          "required": false,
+          "default": null,
+          "enum": null
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Skill name."
+          },
+          "file": {
+            "type": "string",
+            "description": "Optional bundled file to load."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "search_prompts",
+      "description": "Search the prompt library and return matching prompt text.",
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "description": "Search words.",
+          "required": true,
+          "default": null,
+          "enum": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "description": "Max results (default 5).",
+          "required": false,
+          "default": null,
+          "enum": null
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search words."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max results (default 5)."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ],
+  "permissions": [],
+  "models": [],
+  "size_mb": 0.0
+}
